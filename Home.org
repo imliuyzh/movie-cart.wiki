@@ -5,6 +5,7 @@
 ** Specification
 |#|Tasks|
 |1|Project 1: Setup AWS, MySQL, JDBC, Tomcat, Start Fabflix|
-|1|Project 1: Setup AWS, MySQL, JDBC, Tomcat, Start Fabflix|
-|1|Project 1: Setup AWS, MySQL, JDBC, Tomcat, Start Fabflix|
-|1|Project 1: Setup AWS, MySQL, JDBC, Tomcat, Start Fabflix|
+|2|Project 2: Developing Fabflix Website|
+|3|Project 3: reCAPTCHA, HTTPS, PreparedStatement, Stored Procedure, XML Parsing|
+|4|Project 4: Full-Text Search, Autocomplete, Android Application, Fuzzy Search|
+|5|Project 5: Scaling Fabflix and Performance Tuning|
