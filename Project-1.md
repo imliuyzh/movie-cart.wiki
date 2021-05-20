@@ -67,6 +67,11 @@ Create a database called ```moviedb``` with the following tables:
     * varchar(100)
     * Reference movies.id
 * genres
+  * id (primary key, required)
+    * integer
+    * `AUTO_INCREMENT`
+  * name (required)
+    * varchar(32)
 * genres_in_movies
   * genreId (primary key, required)
     * integer
@@ -77,7 +82,7 @@ Create a database called ```moviedb``` with the following tables:
 * customers
 * sales
   * id (primary key, required)
-    * varchar(20)
+    * integer
     * `AUTO_INCREMENT`
   * customerId (required)
     * integer
