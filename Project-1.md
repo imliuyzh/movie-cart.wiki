@@ -42,7 +42,7 @@ The name of the instance you will be launching is: ```Ubuntu Server 20.04 LTS (H
   3. Enable Tomcat Logging (same as Development Environment)
 
 ### Create a MySQL Database on the development machine 
-Create a database called "moviedb" with the following tables:
+Create a database called ```moviedb``` with the following tables:
 * movies
   * id (primary key, required)
     * varchar(10)
@@ -63,14 +63,39 @@ Create a database called "moviedb" with the following tables:
   * starId (primary key, required)
     * varchar(10)
     * Reference stars.id
-  *movieId (primary key, required)
+  * movieId (primary key, required)
     * varchar(100)
     * Reference movies.id
 * genres
 * genres_in_movies
+  * genreId (primary key, required)
+    * integer
+    * Reference genres.id
+  * movieId (primary key, required)
+    * varchar(10)
+    * Reference movies.id
 * customers
 * sales
+  * id (primary key, required)
+    * varchar(20)
+    * `AUTO_INCREMENT`
+  * customerId (required)
+    * integer
+    * Reference customers.id
+  * movieId (required)
+    * varchar(10)
+    * Reference movies.id
+  * saleDate (required)
+    * date
 * creditcards
+  * id (primary key, required)
+    * varchar(20)
+  * firstName (required)
+    * varchar(50)
+  * lastName (required)
+    * varchar(50)
+  * expiration (required)
+    * date
 * ratings
   * movieId (primary key, required)
     * varchar(10)
