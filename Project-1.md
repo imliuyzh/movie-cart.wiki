@@ -137,6 +137,40 @@ Apache Tomcat makes hosting your applications easy and IntelliJ IDEA makes devel
 2. Install IntelliJ IDEA Ultimate 2019.3.4
 3. Register your license to IntelliJ IDEA Ultimate by logging in with your license
 
+#### Import Project to IntelliJ
+1. Make sure IntelliJ IDEA, Java, and Maven are setup properly.
+2. Click "Create New Project" on the main panel.
+3. Select Java -> Java EE -> Web Application(4.0), then click Next.
+4. Enter your project name and click "Finish"
+5. Right-click your project folder in the left upper corner and select "Add framework Support"
+6. Scroll down and select "Maven" then click OK
+7. `pom.xml` is the configuration file used by maven to build your project. Right-click the file "pom.xml" and open it with a text editor. Add the following code block:
+  ```
+  <dependencies>
+    <dependency>
+    	  <groupId>mysql</groupId>
+      <artifactId>mysql-connector-java</artifactId>
+      <version>8.0.23</version>
+    </dependency>
+    <dependency>
+      <groupId>javax.servlet</groupId>
+      <artifactId>javax.servlet-api</artifactId>
+      <version>3.1.0</version>
+      <scope>provided</scope>
+    </dependency>
+  </dependencies>
+  <build>
+    <finalName>your-project-name</finalName>
+  </build>
+  ```
+
+You need to click "Import Changes" to update your project.
+
+8. You can create Java File by right-clicking `src/main/java` -> New -> Java Class. Type the class name. If you want to create Java Servlet, you will need to make them inherit the HttpServlet class.
+9. Note that there is a file called index.jsp under web folder. This is the page showed by default when accessing the web application. You can add other jsp or HTML files under this folder by right-clicking the folder just as step 9.
+
+#### Create Project in IntelliJ
+
 #### Setup Maven
 Maven is a tool to manage project dependencies and automate the build process. It is built-in with IntelliJ IDEA. But to run it on the command line you also need to install maven on your development machine: ```sudo apt install maven```.
 
