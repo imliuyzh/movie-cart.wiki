@@ -1,0 +1,10 @@
+* Fabflix
+** Architecture
+[[https://grape.ics.uci.edu/wiki/public/raw-attachment/wiki/cs122b-2019-winter/CS122B-overview-2019-winter.png]]
+
+** Specification
+|#|Tasks|
+|1|Project 1: Setup AWS, MySQL, JDBC, Tomcat, Start Fabflix|
+|1|Project 1: Setup AWS, MySQL, JDBC, Tomcat, Start Fabflix|
+|1|Project 1: Setup AWS, MySQL, JDBC, Tomcat, Start Fabflix|
+|1|Project 1: Setup AWS, MySQL, JDBC, Tomcat, Start Fabflix|
