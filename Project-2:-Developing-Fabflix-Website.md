@@ -40,13 +40,12 @@
     * Change the Movie List Page to display with order rating asc, title desc as tie-breaker, 25 items per page.  
     * With order rating asc, title desc as tie-breaker, 25 items per page, go to the 3rd page, click the first movie, then first star of that movie, jump back to Movie List Page. it should go back to "love" search result at 3rd page, with order rating asc, title desc as tie-breaker, 25 items per page, as before.
   * Shopping Cart
-Navigate to Shopping Cart Page, by clicking any checkout button on any pages after login.
-Should display 3 movies (4 copies) in total: A, B from search, C from browsing. The movie "The Terminal" (A) should have 2 copies. So quantities now: A-2, B-1, C-1.
-The following steps, make sure you refresh your shopping cart page after each operation:
-Change Movie A quantity to 1, refresh shopping cart page, quantities should be A-1, B-1, C-1.
-Change Movie B quantity to 3, refresh shopping cart page, number should be A-1, B-3, C-1.
-Delete Movie C, refresh shopping cart page, number should be A-1, B-3.
-Proceed to payment.
+    * Navigate to Shopping Cart Page, by clicking any checkout button on any pages after login.
+    * Should display 3 movies (4 copies) in total: A, B from search, C from browsing. The movie "The Terminal" (A) should have 2 copies. So quantities now: A-2, B-1, C-1.
+    * Change Movie A quantity to 1, refresh shopping cart page, quantities should be A-1, B-1, C-1.
+    * Change Movie B quantity to 3, refresh shopping cart page, number should be A-1, B-3, C-1.
+    * Delete Movie C, refresh shopping cart page, number should be A-1, B-3.
+    * Proceed to payment.
 * Payment Page
   * Enter wrong credit card information. Appropriate error messages should display.
   * Enter correct credit card information, place the order.
