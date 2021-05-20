@@ -126,9 +126,13 @@ Create a database called ```moviedb``` with the following tables:
   * numVotes (required)
     * integer
 
+The table-creation SQL statements should be written in a createtable.sql file. All varchar() fields for which there is no data (i.e., the fields contents are missing or unknown) are the empty string (''); other non-required fields which have no data are null. Required fields have the constraint that they are not null. 
+
 Download https://grape.ics.uci.edu/wiki/public/raw-attachment/wiki/cs122b-2019-winter-project1/movie-data.sql to populate the tables.
 
 ### Setup IDE on the development machine 
+
+
 ### Implement Movie List Page, Single Movie Page, Single Star Page
 For Project 1, you only need to implement the Movie List, the Single Movie, and the Single Star page of the Fablix Application. You'll implement other parts in Project 2. You do NOT need to implement other sorting and prev/next features. You must not:
 * Implement any functionality in the web app using frameworks or scaffolding tools, such as DataTables.
