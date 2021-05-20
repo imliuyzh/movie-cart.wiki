@@ -12,6 +12,19 @@ The name of the instance you will be launching is: ```Ubuntu Server 20.04 LTS (H
 
 ### Setup MySQL and Tomcat 
 #### Development Machine
+* Install Java 11
+* Setup MySQL
+  1. Install MySQL 8.0
+  2. Enable logging on MySQL
+     * By default, MySQL doesn't enable logging. To enable it, run the following
+       ```
+       shell> mysql -u root -p
+       mysql> SET GLOBAL general_log = 'ON';
+       mysql> exit
+       ```
+     * Run the following command to find the MySQL file log file and its path: `shell> mysql -u root -p -se "SHOW VARIABLES" | grep -e log_error -e general_log -e slow_query_log -e datadir`
+     * Pay attention to the path in the general_log_file line or datadir line
+     * Monitor the ".log" files under this folder: ```shell> sudo tail -f /usr/local/mysql/data/dhcp-v044-069.log```
 
 
 #### Production (AWS) Machine
@@ -25,7 +38,7 @@ The name of the instance you will be launching is: ```Ubuntu Server 20.04 LTS (H
   3. Enable Tomcat Logging (same as Development Environment)
 
 ### Create a MySQL Database on the development machine 
-Create a database called "moviedb" with the following tables
+Create a database called "moviedb" with the following tables:
 * movies
   * id (primary key, required)
     * varchar(10)
@@ -43,6 +56,8 @@ Create a database called "moviedb" with the following tables
 * 
 * 
 * 
+
+Download https://grape.ics.uci.edu/wiki/public/raw-attachment/wiki/cs122b-2019-winter-project1/movie-data.sql to populate the tables.
 
 ### Setup IDE on the development machine 
 ### Implement Movie List Page, Single Movie Page, Single Star Page
