@@ -11,7 +11,39 @@
 The name of the instance you will be launching is: ```Ubuntu Server 20.04 LTS (HVM), SSD Volume Type```
 
 ### Setup MySQL and Tomcat 
+#### Development Machine
+
+
+#### Production (AWS) Machine
+* Install [Java 11](https://linuxize.com/post/install-java-on-ubuntu-20-04/)
+* MySQL
+  1. Install [MySQL 8.0](https://www.techiediaries.com/ubuntu/install-mysql-8-ubuntu-20-04/) on Ubuntu
+  2. Enable MySQL Logging (same as Development Environment)
+* Tomcat
+  1. Install [Tomcat 9](https://linuxhint.com/install_apache_tomcat_server_ubuntu/) on Ubuntu
+  2. Setup its application app manager page and test it using the URL ​http://YOUR_PUBLIC_IP:8080/manager/html. Open port 8080. 
+  3. Enable Tomcat Logging (same as Development Environment)
+
 ### Create a MySQL Database on the development machine 
+Create a database called "moviedb" with the following tables
+* movies
+  * id (primary key, required)
+    * varchar(10)
+  * title (required)
+    * varchar(100)
+  * year(required)
+    * integer
+  * director (required)
+    * varchar(100)
+* 
+* 
+* 
+* 
+* 
+* 
+* 
+* 
+
 ### Setup IDE on the development machine 
 ### Implement Movie List Page, Single Movie Page, Single Star Page
 For Project 1, you only need to implement the Movie List, the Single Movie, and the Single Star page of the Fablix Application. You'll implement other parts in Project 2. You do NOT need to implement other sorting and prev/next features. You must not:
