@@ -175,6 +175,17 @@ You need to click "Import Changes" to update your project.
 4. In order to run the application, you still need to configure Tomcat with IntelliJ.
 
 #### ​IntelliJ IDEA Tomcat Configuration
+##### Tomcat Plugin
+File –> Settings –> Plugins –> Make sure Tomcat and TomEE Integration is checked.
+
+##### Configuration
+1. Click Run –> Edit Configurations.
+2. Choose Tomcat Server -> Local (If you cannot find Tomcat Server, click # more items..)
+3. Click "Configure" on the right side of the application server and you will see a popup window.  Click the folder icon on the right side of Tomcat Home. Then choose the path of your Apache Tomcat folder.
+4. Click OK twice.
+5. You will see a Warning on the bottom of the window. Click Fix. 
+6. Click Apply then OK. Now you've finished the configuration. (Choose war).
+7. You can use the Run/Debug button in the right upper corner to Run/Debug your program.
 
 ##### Logging
 1. After IntelliJ starts, click "Edit Configuration" in the right upper corner.
