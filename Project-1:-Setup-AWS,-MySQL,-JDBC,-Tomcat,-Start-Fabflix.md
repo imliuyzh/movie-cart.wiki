@@ -1,5 +1,3 @@
-# Project 1: Setup AWS, MySQL, JDBC, Tomcat, Start Fabflix
-
 ## Tasks
 ### Setup an AWS Instance
 1. Go to ​AWS Console (Links to an external site.) to sign up. You will need to enter a valid credit card. Don't worry; as long as you choose a free-tier instance and remove it after the end of the quarter, you will not be charged.
