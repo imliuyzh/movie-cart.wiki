@@ -1,6 +1,7 @@
 * Fabflix
 ** Architecture
-[[https://grape.ics.uci.edu/wiki/public/raw-attachment/wiki/cs122b-2019-winter/CS122B-overview-2019-winter.png]]
+[[https://i.ibb.co/BZgP93t/CS122-B-overview-2019-winter.png]]
+[[https://i.ibb.co/qdvYRy6/design-diagram.jpg]]
 
 ** Specification
 |#|Tasks|
