@@ -25,7 +25,11 @@ The name of the instance you will be launching is: ```Ubuntu Server 20.04 LTS (H
      * Run the following command to find the MySQL file log file and its path: `shell> mysql -u root -p -se "SHOW VARIABLES" | grep -e log_error -e general_log -e slow_query_log -e datadir`
      * Pay attention to the path in the general_log_file line or datadir line
      * Monitor the ".log" files under this folder: ```shell> sudo tail -f /usr/local/mysql/data/dhcp-v044-069.log```
-
+* Setup Tomcat
+  1. Install Tomcat 9
+  2. Enable Tomcat Logging
+     * By default, Tomcat logging is enabled.
+     * Log files are located in logs folder in your Tomcat installation directory. Monitor log files by running the command: ```shell> sudo tail -f /var/lib/tomcat9/logs/*```
 
 #### Production (AWS) Machine
 * Install [Java 11](https://linuxize.com/post/install-java-on-ubuntu-20-04/)
