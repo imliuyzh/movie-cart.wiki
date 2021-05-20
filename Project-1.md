@@ -133,7 +133,7 @@ Download https://grape.ics.uci.edu/wiki/public/raw-attachment/wiki/cs122b-2019-w
 ### Setup IDE on the development machine 
 #### Install IntelliJ IDEA Ultimate
 Apache Tomcat makes hosting your applications easy and IntelliJ IDEA makes development easy.
-1. Obtain a [Free Educational Licenses](https://www.jetbrains.com/community/education/#students)
+1. Obtain a [Free Educational License](https://www.jetbrains.com/community/education/#students)
 2. Install IntelliJ IDEA Ultimate 2019.3.4
 3. Register your license to IntelliJ IDEA Ultimate by logging in with your license
 
