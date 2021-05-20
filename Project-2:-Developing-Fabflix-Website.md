@@ -1,26 +1,18 @@
 ## Tasks
 
 ## Demonstration
-Commit check:
-Clone your git repo to AWS instance: `git clone <repo url>`. This step is to make sure you have a clean repo.
-`cd` into your repo and run `git log`, show your latest commit.
-Failure to show commit check will result in an instant 0 of the project.
-Show database and data on AWS MySQL:
-show your data counts: 
-mysql -u mytestuser -p -e "use moviedb;select count(*) from stars;select count(*) from movies;"
-show that you have no sales records made at the time before demo:
-mysql -u mytestuser -p -e "select * from sales where saleDate ={demo date};"
-
-Deploy your web application on AWS instance:
-inside your repo, where the pom.xml file locates, build the war file:
-mvn package
-show tomcat web apps, it should NOT have the war file yet:
-ls -lah /var/lib/tomcat9/webapps/
-copy your newly built war file:
-cp ./target/*.war /var/lib/tomcat9/webapps/
-show tomcat web apps, it should now have the new war file:
-ls -lah /var/lib/tomcat9/webapps/
-Show your website in your web browser:
+* Commit check
+  * Clone your git repo to AWS instance: `git clone <repo url>`. This step is to make sure you have a clean repo.
+  * `cd` into your repo and run `git log`, show your latest commit.
+* Show database and data on AWS MySQL:
+  * Show your data counts: `mysql -u mytestuser -p -e "use moviedb;select count(*) from stars;select count(*) from movies;"`
+  * Show that you have no sales records made at the time before demo: `mysql -u mytestuser -p -e "select * from sales where saleDate ={demo date};"`
+* Deploy your web application on AWS instance
+  * Inside your repo, where the pom.xml file locates, build the war file: `mvn package`
+  * Show tomcat web apps, it should NOT have the war file: `ls -lah /var/lib/tomcat9/webapps/`
+  * Copy your newly built war file: `cp ./target/*.war /var/lib/tomcat9/webapps/`
+  * Show tomcat web apps, it should now have the new war file: `ls -lah /var/lib/tomcat9/webapps/`
+* Show your website in your web browser:
 make sure you have Network panel (Links to an external site.) opened in your web dev tools, filter with XHR, aside from your web app. 
 refresh the tomcat manager page. You should see a new project (just deployed): project 2.
 Login 
@@ -57,10 +49,10 @@ Change Movie A quantity to 1, refresh shopping cart page, quantities should be A
 Change Movie B quantity to 3, refresh shopping cart page, number should be A-1, B-3, C-1.
 Delete Movie C, refresh shopping cart page, number should be A-1, B-3.
 Proceed to payment.
-Payment Page:
-Enter wrong credit card information. Appropriate error messages should display.
-Enter correct credit card information, place the order.
-A sale conformation page should show.
-On terminal, mysql, show new sales records: mysql -u mytestuser -p -e "select * from sales where saleDate ={demo date};"
+* Payment Page
+  * Enter wrong credit card information. Appropriate error messages should display.
+  * Enter correct credit card information, place the order.
+  * A sale conformation page should show.
+  * Show new sales records: `mysql -u testuser -p -e "select * from sales where saleDate ={demo date};"`
 
 https://youtu.be/xK03Eq6qxYc
