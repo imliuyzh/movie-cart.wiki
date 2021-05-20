@@ -1,5 +1,42 @@
 # Project 1: Setup AWS, MySQL, JDBC, Tomcat, Start Fabflix
-https://youtu.be/L8RVyPD9MSU
+
+## Tasks
+### Setup an AWS Instance
+### Setup MySQL and Tomcat 
+### Create a MySQL Database on the development machine 
+### Setup IDE on the development machine 
+### Implement Movie List Page, Single Movie Page, Single Star Page
+For Project 1, you only need to implement the Movie List, the Single Movie, and the Single Star page of the Fablix Application. You'll implement other parts in Project 2. You do NOT need to implement other sorting and prev/next features. You must not:
+* Implement any functionality in the web app using frameworks or scaffolding tools, such as DataTables.
+* Store data directly in the frontend instead of the database.
+
+#### Movie List Page
+In Project 1, the Movie list Page shows the top 20 rated movies, sorted by the rating. You don't need to show all the movies. Each movie needs to contain the following information:
+* title
+* year
+* director
+* first three genres (order does not matter)
+* first three stars (order does not matter)
+* rating
+
+#### Single Movie Page
+From Movie List Page or Single Star Page, if the user clicks on a movie (hyperlinked), the corresponding Single Movie page displays all the information about the movie, including:
+* Title
+* Year
+* Director
+* All genres
+* Sll stars (hyperlinked)
+* Rating
+
+#### Single Star Page
+From Movie List Page or Single Movie Page, if the user clicks on a star (hyperlinked), the corresponding Single Star Page displays all the information about this star, including:
+* Name
+* Year of birth (N/A if not available)
+* All movies (hyperlinked) in which the star acted
+
+#### Jump Requirement
+The user can jump between Single Movie Page and Single Star Page following hyperlinks.
+The user can jump back to Movie List Page from any of the single pages.
 
 ## Recording Procedure
 * Commit check
@@ -23,3 +60,5 @@ https://youtu.be/L8RVyPD9MSU
 * On the Single Movie Page, click on a star name hyperlink. Should jump to Single Star Page. Show all information on Single Star Page.
 * On the Single Star Page, return to Movie List Page, without using browser history. You can do this by clicking a button or link.
 * Repeat step 4 - 6: this time click a star name (to Single Star Page) then click a movie played by that star (to Single Movie Page), and return to Movie List Page.
+
+https://youtu.be/L8RVyPD9MSU
