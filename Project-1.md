@@ -233,6 +233,6 @@ The user can jump back to Movie List Page from any of the single pages.
 * On the Movie List Page, click on a movie title hyperlink. Should jump to Single Movie Page. Show all information on the Single Movie Page.
 * On the Single Movie Page, click on a star name hyperlink. Should jump to Single Star Page. Show all information on Single Star Page.
 * On the Single Star Page, return to Movie List Page, without using browser history. You can do this by clicking a button or link.
-* Repeat step 4 - 6: this time click a star name (to Single Star Page) then click a movie played by that star (to Single Movie Page), and return to Movie List Page.
+* Click a star name (to Single Star Page) then click a movie played by that star (to Single Movie Page), and return to Movie List Page.
 
 https://youtu.be/L8RVyPD9MSU
