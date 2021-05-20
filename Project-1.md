@@ -1,4 +1,4 @@
-# Project 1
+# Project 1: Setup AWS, MySQL, JDBC, Tomcat, Start Fabflix
 https://youtu.be/L8RVyPD9MSU
 
 ## Recording Procedure
