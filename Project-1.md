@@ -137,7 +137,7 @@ Apache Tomcat makes hosting your applications easy and IntelliJ IDEA makes devel
 2. Install IntelliJ IDEA Ultimate 2019.3.4
 3. Register your license to IntelliJ IDEA Ultimate by logging in with your license
 
-#### Import Project to IntelliJ
+#### Create Project in IntelliJ
 1. Make sure IntelliJ IDEA, Java, and Maven are setup properly.
 2. Click "Create New Project" on the main panel.
 3. Select Java -> Java EE -> Web Application(4.0), then click Next.
@@ -167,9 +167,20 @@ Apache Tomcat makes hosting your applications easy and IntelliJ IDEA makes devel
 You need to click "Import Changes" to update your project.
 
 8. You can create Java File by right-clicking `src/main/java` -> New -> Java Class. Type the class name. If you want to create Java Servlet, you will need to make them inherit the HttpServlet class.
-9. Note that there is a file called index.jsp under web folder. This is the page showed by default when accessing the web application. You can add other jsp or HTML files under this folder by right-clicking the folder just as step 9.
 
-#### Create Project in IntelliJ
+#### Import Project to IntelliJ
+1. Open IntelliJ -> File -> New -> Project from Existing Sources...
+2. Unzip the zip file and select the folder in your file system.
+3. Select "Import project from external model" and click "Maven"
+4. In order to run the application, you still need to configure Tomcat with IntelliJ.
+
+#### ​IntelliJ IDEA Tomcat Configuration
+
+##### Logging
+1. After IntelliJ starts, click "Edit Configuration" in the right upper corner.
+2. Click the Log section. The log file content is displayed on the console by default.
+   * It's better to enable Localhost Access log.
+   * You can also output the log into a file.
 
 #### Setup Maven
 Maven is a tool to manage project dependencies and automate the build process. It is built-in with IntelliJ IDEA. But to run it on the command line you also need to install maven on your development machine: ```sudo apt install maven```.
