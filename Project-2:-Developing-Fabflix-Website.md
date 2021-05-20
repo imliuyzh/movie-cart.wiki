@@ -50,6 +50,6 @@
   * Enter wrong credit card information. Appropriate error messages should display.
   * Enter correct credit card information, place the order.
   * A sale conformation page should show.
-  * Show new sales records: `mysql -u testuser -p -e "select * from sales where saleDate ={demo date};"`
+  * Show new sales records: `mysql -u testuser -p -e "select * from sales where saleDate={demo date};"`
 
 https://youtu.be/xK03Eq6qxYc
