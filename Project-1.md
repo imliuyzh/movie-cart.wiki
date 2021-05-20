@@ -131,8 +131,19 @@ The table-creation SQL statements should be written in a createtable.sql file. A
 Download https://grape.ics.uci.edu/wiki/public/raw-attachment/wiki/cs122b-2019-winter-project1/movie-data.sql to populate the tables.
 
 ### Setup IDE on the development machine 
+#### Install IntelliJ IDEA Ultimate
+Apache Tomcat makes hosting your applications easy and IntelliJ IDEA makes development easy.
+1. Obtain a [Free Educational Licenses](https://www.jetbrains.com/community/education/#students)
+2. Install IntelliJ IDEA Ultimate 2019.3.4
+3. Register your license to IntelliJ IDEA Ultimate by logging in with your license
+
 #### Setup Maven
-Maven is a tool to manage project dependencies and automate the build process. It is built-in with IntelliJ IDEA. But to run it on the command line you also need to install maven on your development machine: ```sudo apt install maven```
+Maven is a tool to manage project dependencies and automate the build process. It is built-in with IntelliJ IDEA. But to run it on the command line you also need to install maven on your development machine: ```sudo apt install maven```.
+
+#### Setup .gitignore file
+When putting your project code in the Git repository, a good practice of using Git is to only put the source code files in the Git repository, and ignore all the compiled files and other irrelevant files. The purpose of `.gitignore` file is to tell git to ignore certain files according to some patterns.
+
+We provide a sample [gitignore download file](https://grape.ics.uci.edu/wiki/public/attachment/wiki/cs122b-2019-winter-project1/gitignore) that you can directly use in your project. Download the file and put the file into your project git folder. Then rename the file from `gitignore` to `.gitignore`. Git will then automatically read the ".gitignore" file and ignore the unnecessary files.
 
 ### Implement Movie List Page, Single Movie Page, Single Star Page
 For Project 1, you only need to implement the Movie List, the Single Movie, and the Single Star page of the Fablix Application. You'll implement other parts in Project 2. You do NOT need to implement other sorting and prev/next features. You must not:
