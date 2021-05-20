@@ -148,7 +148,7 @@ Apache Tomcat makes hosting your applications easy and IntelliJ IDEA makes devel
   ```
   <dependencies>
     <dependency>
-    	  <groupId>mysql</groupId>
+      <groupId>mysql</groupId>
       <artifactId>mysql-connector-java</artifactId>
       <version>8.0.23</version>
     </dependency>
