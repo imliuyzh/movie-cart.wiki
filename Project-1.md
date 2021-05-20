@@ -53,7 +53,19 @@ Create a database called "moviedb" with the following tables:
   * director (required)
     * varchar(100)
 * stars
+  * id (primary key, required)
+    * varchar(10)
+  * name (required)
+    * varchar(100)
+  * birthYear
+    * integer
 * stars_in_movies
+  * starId (primary key, required)
+    * varchar(10)
+    * Reference stars.id
+  *movieId (primary key, required)
+    * varchar(100)
+    * Reference movies.id
 * genres
 * genres_in_movies
 * customers
@@ -104,7 +116,7 @@ From Movie List Page or Single Movie Page, if the user clicks on a star (hyperli
 The user can jump between Single Movie Page and Single Star Page following hyperlinks.
 The user can jump back to Movie List Page from any of the single pages.
 
-## Recording Procedure
+## Demonstration
 * Commit check
   * Clone your git repo to AWS instance: `git clone <repo url>`. This step is to make sure you have a clean repo.
   * `cd` into your repo and run `git log`, show your latest commit.
