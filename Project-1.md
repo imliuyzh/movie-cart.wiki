@@ -71,12 +71,12 @@ For Project 1, you only need to implement the Movie List, the Single Movie, and 
 
 #### Movie List Page
 In Project 1, the Movie list Page shows the top 20 rated movies, sorted by the rating. You don't need to show all the movies. Each movie needs to contain the following information:
-* title
-* year
-* director
-* first three genres (order does not matter)
-* first three stars (order does not matter)
-* rating
+* Title
+* Year
+* Director
+* First three genres (order does not matter)
+* First three stars (order does not matter)
+* Rating
 
 #### Single Movie Page
 From Movie List Page or Single Star Page, if the user clicks on a movie (hyperlinked), the corresponding Single Movie page displays all the information about the movie, including:
