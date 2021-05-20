@@ -2,6 +2,14 @@
 
 ## Tasks
 ### Setup an AWS Instance
+1. Go to ​AWS Console (Links to an external site.) to sign up. You will need to enter a valid credit card. Don't worry; as long as you choose a free-tier instance and remove it after the end of the quarter, you will not be charged.
+2. When you are done, log in to the AWS console.
+3. Launch a new Ubuntu 20.04 free-tier t2.micro EC2 instance. Notice that you need to generate and download a key to ssh to the machine, and it may take a few minutes for the instance to be initialized.
+4. After the instance is running, you will see a public IP address assigned to it. Keep this IP: you are required to give us this IP to demo project 1.
+5. When viewing the list of instances, you can click on the "connect" button, on the top to get instructions on how to use SSH to connect to the instance. By default, only the SSH port, 22, is open. In order to get other services (e.g., HTTP, HTTPS, and Tomcat) to be available to other machines, you will need to open the corresponding ports. To do so, when the instance is checked, select the security group, go to the "inbound" tab, and add more rules.
+
+The name of the instance you will be launching is: ```Ubuntu Server 20.04 LTS (HVM), SSD Volume Type```
+
 ### Setup MySQL and Tomcat 
 ### Create a MySQL Database on the development machine 
 ### Setup IDE on the development machine 
