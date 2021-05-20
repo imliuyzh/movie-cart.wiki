@@ -48,18 +48,25 @@ Create a database called "moviedb" with the following tables:
     * varchar(10)
   * title (required)
     * varchar(100)
-  * year(required)
+  * year (required)
     * integer
   * director (required)
     * varchar(100)
-* 
-* 
-* 
-* 
-* 
-* 
-* 
-* 
+* stars
+* stars_in_movies
+* genres
+* genres_in_movies
+* customers
+* sales
+* creditcards
+* ratings
+  * movieId (primary key, required)
+    * varchar(10)
+    * Reference movies.id
+  * rating (primary key, required)
+    * float
+  * numVotes (required)
+    * integer
 
 Download https://grape.ics.uci.edu/wiki/public/raw-attachment/wiki/cs122b-2019-winter-project1/movie-data.sql to populate the tables.
 
