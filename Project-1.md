@@ -131,7 +131,8 @@ The table-creation SQL statements should be written in a createtable.sql file. A
 Download https://grape.ics.uci.edu/wiki/public/raw-attachment/wiki/cs122b-2019-winter-project1/movie-data.sql to populate the tables.
 
 ### Setup IDE on the development machine 
-
+#### Setup Maven
+Maven is a tool to manage project dependencies and automate the build process. It is built-in with IntelliJ IDEA. But to run it on the command line you also need to install maven on your development machine: ```sudo apt install maven```
 
 ### Implement Movie List Page, Single Movie Page, Single Star Page
 For Project 1, you only need to implement the Movie List, the Single Movie, and the Single Star page of the Fablix Application. You'll implement other parts in Project 2. You do NOT need to implement other sorting and prev/next features. You must not:
