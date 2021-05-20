@@ -80,6 +80,22 @@ Create a database called ```moviedb``` with the following tables:
     * varchar(10)
     * Reference movies.id
 * customers
+  * id (primary key, required)
+    * integer
+    * `AUTO_INCREMENT`
+  * firstName (required)
+    * varchar(50)
+  * lastName (required)
+    * varchar(50)
+  * ccId (required)
+    * varchar(20)
+    * Reference creditcards.id
+  * address (required)
+    * varchar(200)
+  * email (required)
+    * varchar(50)
+  * password (required)
+    * varchar(20)
 * sales
   * id (primary key, required)
     * integer
