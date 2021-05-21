@@ -34,14 +34,14 @@ Customers will be directed to Main Page after log in. Customers can search and b
         * `ABC%`: All strings that start with 'ABC'. E.g. 'ABCD' and 'ABCABC'.
         * `%XYZ`: All strings that end with 'XYZ'. E.g. 'WXYZ' and 'ZZXYZ'.
         * `%AN%`: All strings that contain the pattern 'AN' anywhere. E.g. 'LOS ANGELES' and 'SAN FRANCISCO'.
-    * Customer input should just be keywords. Should NOT expect customer input to have any wildcards characters.
-    * You should include how and where you use the LIKE/ILIKE predicate in your README.md.
         ```
         SELECT "column_name"
         FROM "table_name"
         WHERE "column_name" LIKE pattern
         ```
-* Browsing: Customers can browse movies by either genres or titles
+    * Customer input should just be keywords. Should NOT expect customer input to have any wildcards characters.
+    * You should include how and where you use the LIKE/ILIKE predicate in your README.md.
+* Browsing
   * When browsing by movie genres
     * Customers should have a list of all hyperlinked genres, sorted alphabetically.
     * Customers can click on a hyperlinked genre to jump to Movie List Page showing all the movies matching the genre.
