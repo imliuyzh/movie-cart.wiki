@@ -18,17 +18,29 @@ Customers will be directed to Main Page after log in. Customers can search and b
 
 * If you separate search and browse pages, you need to have the links to them on the Main Page.
 * Customers need to be logged in to perform search or browse. Optionally, Main Page could be your landing page and have a "Login" link/button to Login Page. 
-* Searching:
-  * Customers can search for movies by single or multiple conditions:
+* Searching
+  * Customers can search for movies by single or multiple conditions
     * Title
     * Year (should not support substring search)
     * Director
     * Star's name
+  * When customers search for movies by multiple conditions, you should use AND logic to combine conditions.
+  * Customers can click on the search button to jump to Movie List Page showing all the movies matching the search condition.
+  * Substring matching
+    * Should support "substring matching" so that customers do not have to provide an exact value for an attribute. For example, if search by title keyword: "term", movies such as "Terminal" and "Terminator" should be returned.
+    * Only String (VARCHAR) fields are required to support substring matching. Thus, year should not support it.
+    * You can use the "LIKE" and "ILIKE" SQL operators for pattern matching in any way you wish:
+      * Note that `pattern` often consists of wildcards.
+        ```
+        SELECT "column_name"
+        FROM "table_name"
+        WHERE "column_name" LIKE pattern
+        ```
 * Browsing: Customers can browse movies by either genres or titles
-  * When browsing by movie genres:
+  * When browsing by movie genres
     * Customers should have a list of all hyperlinked genres, sorted alphabetically.
     * Customers can click on a hyperlinked genre to jump to Movie List Page showing all the movies matching the genre.
-  * When browsing by movie title:
+  * When browsing by movie title
     * Customers should have a list of sorted single alphanumerical (0,1,2,3..A,B,C...X,Y,Z) characters. Additionally, include a character "*" in this list. 
     * Customers can click on a hyperlinked character to jump to Movie List Page and show all the movies whose title are starting with that character (for "*", it should match for any movie whose title starts with non-alphanumerical characters).
     * Letters are case insensitive.
