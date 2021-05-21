@@ -52,6 +52,49 @@ Customers will be directed to Main Page after log in. Customers can search and b
 
 [[https://i.ibb.co/qdvYRy6/design-diagram.jpg]]
 
+### Implement the Movie List Page, Single Pages & Jump Functionality 
+#### Movie List Page (Extended from Project 1)
+* Customers can find search or browse results on this page.
+  * The results should have at least the following informations of movie
+    * Title (hyperlinked to the corresponding Single Movie Page)
+    * Year
+    * Director
+      * First three genres
+        * Sorted by alphabetical order.
+        * Each hyperlinked, as equivalent to browse by this genre.
+      * First three stars
+        * Sorted by numbers of movies played (that are found in moviedb), decreasing order. Use alphabetical order to break ties.
+        * Each hyperlinked to the corresponding Single Star Page.
+    * Rating
+* Sorting
+  * Customers can sort the list by either first "title" then "rating", or first "rating" then "title", both in either ascending or descending order. (First "title" then "rating" means that use title to sort and use rating to break ties.)
+* Previous/Next
+  * As there could be many movies that need to be shown on the Movie List Page, each page should only display a certain number (N) of movies.
+  * The page should have "Prev"/"Next" buttons which allow customers to view all the movies. Your website should allow customers to change the number of movies ("N") shown per page.
+  * Customers can click on a drop-down menu to choose "N" from a list of predefined values: 10, 25, 50, 100.
+  * Pagination results should be fetched from the database. You can NOT cache more than 100 records in the frontend or backend servlet.
+
+#### Single Pages (Extended from P1)
+* Single Movie Page should add:
+  * All genres (same as MovieListPage, but not only first 3)
+    * Sorted by alphabetical order.
+    * Each hyperlinked, as equivalent to browse by this genre.
+  * All stars (same as MovieListPage, but not only first 3)
+    * Sorted by numbers of movies played (that are found in moviedb), decreasing order. Use alphabetical order to break ties. 
+    * Each hyperlinked to the corresponding Single Star Page.
+  * Rating
+* Single Star Page should add:
+  * All movies
+    * Sorted by year, decreasing order. Use alphabetical order to break ties. 
+    * Each hyperlinked to the corresponding Single Movie Page. 
+
+#### Jump Functionality
+* Customers can jump among Movie List Page, Single Movie Page, and Single Star Page using buttons or links instead of browser history. 
+  * Customers can jump between Single Movie Page and Single Star Page following hyperlinks. (same as Project 1)
+  * Customers can jump back to Movie List Page from any of the single pages. (same as Project 1)
+  * The status of Movie List Page should be maintained, if returned from single pages. For example, if a customer search for "Jacky Chan" and goes to the third page of the search result, and clicks a movie "Police Story" to a Single Movie Page. The customer then clicks a star "Brigitte Lin" to a Single Star Page. The customer should now be able to click a button to go back to Movie List Page at the third page for the search result. The returned Movie List Page should have the same search/browse condition, same sorting, same pagination setup as before. Note: should use session instead of browser history.
+
+
 ### Implement the Shopping Cart
 Customer can purchase movies (multiple copies allowed). You can generate a random price in moviedb for each movie. The to-be-purchased movies can be stored in the shopping cart.
 
