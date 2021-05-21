@@ -13,6 +13,7 @@
 * Optionally, you could add "Logout" button to all pages after login.
 
 ### Implement the Main Page (with Search and Browse)
+[[https://i.ibb.co/qdvYRy6/design-diagram.jpg]]
 Customers will be directed to Main Page after log in. Customers can search and browse movies on the Main Page.
 
 * If you separate search and browse pages, you need to have the links to them on the Main Page.
@@ -49,8 +50,6 @@ Customers will be directed to Main Page after log in. Customers can search and b
     * Customers should have a list of sorted single alphanumerical (0,1,2,3..A,B,C...X,Y,Z) characters. Additionally, include a character "*" in this list. 
     * Customers can click on a hyperlinked character to jump to Movie List Page and show all the movies whose title are starting with that character (for "*", it should match for any movie whose title starts with non-alphanumerical characters).
     * Letters are case insensitive.
-
-[[https://i.ibb.co/qdvYRy6/design-diagram.jpg]]
 
 ### Implement the Movie List Page, Single Pages & Jump Functionality 
 #### Movie List Page (Extended from Project 1)
