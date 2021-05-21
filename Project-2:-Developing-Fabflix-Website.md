@@ -1,4 +1,6 @@
 ## Tasks
+[[https://i.ibb.co/qdvYRy6/design-diagram.jpg]]
+
 ### Implement the Login Page
 * The landing page of the Fabflix could either be 
   * Login Page. Any other URLs should be redirected to Login Page if not logged in yet. 
@@ -13,7 +15,6 @@
 * Optionally, you could add "Logout" button to all pages after login.
 
 ### Implement the Main Page (with Search and Browse)
-[[https://i.ibb.co/qdvYRy6/design-diagram.jpg]]
 Customers will be directed to Main Page after log in. Customers can search and browse movies on the Main Page.
 
 * If you separate search and browse pages, you need to have the links to them on the Main Page.
