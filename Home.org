@@ -1,7 +1,6 @@
 * Fabflix
 ** Architecture
 [[https://i.ibb.co/BZgP93t/CS122-B-overview-2019-winter.png]]
-[[https://i.ibb.co/qdvYRy6/design-diagram.jpg]]
 
 ** General Requirements
    * Response time matters for web applications. Each request should be handled within approximately 500 ms unless specified otherwise.
