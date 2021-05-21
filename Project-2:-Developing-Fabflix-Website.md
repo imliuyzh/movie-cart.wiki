@@ -13,7 +13,6 @@
 * Optionally, you could add "Logout" button to all pages after login.
 
 ### Implement the Main Page (with Search and Browse)
-#### Main Page
 Customers will be directed to Main Page after log in. Customers can search and browse movies on the Main Page.
 
 * If you separate search and browse pages, you need to have the links to them on the Main Page.
@@ -31,6 +30,12 @@ Customers will be directed to Main Page after log in. Customers can search and b
     * Only String (VARCHAR) fields are required to support substring matching. Thus, year should not support it.
     * You can use the "LIKE" and "ILIKE" SQL operators for pattern matching in any way you wish:
       * Note that `pattern` often consists of wildcards.
+        * `A_Z`: All strings that start with 'A', then follow by a single character, and end with 'Z'. E.g. 'ABZ' and 'A2Z'. However, 'AKKZ' does not satisfy the condition.
+        * `ABC%`: All strings that start with 'ABC'. E.g. 'ABCD' and 'ABCABC'.
+        * `%XYZ`: All strings that end with 'XYZ'. E.g. 'WXYZ' and 'ZZXYZ'.
+        * `%AN%`: All strings that contain the pattern 'AN' anywhere. E.g. 'LOS ANGELES' and 'SAN FRANCISCO'.
+    * Customer input should just be keywords. Should NOT expect customer input to have any wildcards characters.
+    * You should include how and where you use the LIKE/ILIKE predicate in your README.md.
         ```
         SELECT "column_name"
         FROM "table_name"
