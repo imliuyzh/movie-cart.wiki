@@ -3,6 +3,10 @@
 [[https://i.ibb.co/BZgP93t/CS122-B-overview-2019-winter.png]]
 [[https://i.ibb.co/qdvYRy6/design-diagram.jpg]]
 
+** General Requirements
+   * Response time matters for web applications. Each request should be handled within approximately 500 ms unless specified otherwise.
+   * Frontend and backend should not cache more than 100 records.
+
 ** Specification
 |#|Tasks|
 |1|Project 1: Setup AWS, MySQL, JDBC, Tomcat, Start Fabflix|
