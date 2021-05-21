@@ -52,6 +52,35 @@ Customers will be directed to Main Page after log in. Customers can search and b
 
 [[https://i.ibb.co/qdvYRy6/design-diagram.jpg]]
 
+### Implement the Shopping Cart
+Customer can purchase movies (multiple copies allowed). You can generate a random price in moviedb for each movie. The to-be-purchased movies can be stored in the shopping cart.
+
+* Shopping Cart Page
+  * Movie title
+  * Quantity of each movie
+  * Price of each movie (you can decide, possibly randomize some value in moviedb)
+  * Total price 
+  * Allow customers to increase/decrease/delete quantity
+  * A "Proceed to payment" button to Payment Page
+* Payment Page
+  * Display total price of the shopping cart
+  * Ask customers for
+    * First name of credit card holder
+    * Last name of credit card holder
+    * Credit card number
+    * Expiration date
+  * Note that credit card holder does not necessarily need to match customer name.
+  * Should have a "Place Order" button  to proceed to Place Order action. 
+* Place Order action
+  * This action should be using HTTP POST instead of HTTP GET.
+  * The transaction succeeds only if customers can provide correct payment information which matches a record in the credit cards table (not those in the customers table).
+    * If the transaction succeeds, it should be recorded in the system (in the "sales" table) and a confirmation page should be displayed. You might need to alter the "sales" table in order to support multiple copies of movie.
+    * If failed, it should return back to Payment Page with an error message for customers to re-enter payment information.
+* Add to Shopping Cart Button
+  * For all pages that display movie information (Movie List Page and Single Movie Page), each movie should have an "Add to Shopping Cart" button. Customers can click the button to increase the quantity of this movie in the shopping cart. A message should display to indicate success/failure.
+* Checkout Button
+  * All pages except the Login Page should have a "Checkout" button. Customers should be directed to the Shopping Cart Page when clicking "Checkout" button. 
+
 ## Demonstration
 * Commit check
   * Clone your git repo to AWS instance: `git clone <repo url>`. This step is to make sure you have a clean repo.
