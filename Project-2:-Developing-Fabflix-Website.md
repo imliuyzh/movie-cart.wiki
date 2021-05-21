@@ -1,4 +1,16 @@
 ## Tasks
+### Login Page
+* The landing page of the Fabflix could either be 
+  * Login Page. Any other URLs should be redirected to Login Page if not logged in yet. 
+  * Main Page with a "Login" link/button to Login Page. Any other URLs should be redirect to Login Page if not logged in yet. 
+* Customer cannot perform any search, browse, shopping cart action until login. 
+* To log into the system, customers need to enter correct email and password. 
+  * You are required to use HTTP POST instead of HTTP GET so that the username and password will not be displayed on the address bar. 
+  * Customers' password should be hidden (as "***") when entered in the input box. 
+  * When authenticating user input information, columns email and password in customers table can be used for reference. 
+  * Show different error messages when the user entered wrong information. 
+* After logged in, customers should be redirected to Main Page, which will be implemented in next Task. 
+* Optionally, you could add "Logout" button to all pages after login.
 
 ## Demonstration
 * Commit check
