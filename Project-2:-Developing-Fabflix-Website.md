@@ -1,5 +1,5 @@
 ## Tasks
-### Login Page
+### Implement the Login Page
 * The landing page of the Fabflix could either be 
   * Login Page. Any other URLs should be redirected to Login Page if not logged in yet. 
   * Main Page with a "Login" link/button to Login Page. Any other URLs should be redirect to Login Page if not logged in yet. 
@@ -11,6 +11,29 @@
   * Show different error messages when the user entered wrong information. 
 * After logged in, customers should be redirected to Main Page, which will be implemented in next Task. 
 * Optionally, you could add "Logout" button to all pages after login.
+
+### Implement the Main Page (with Search and Browse)
+#### Main Page
+Customers will be directed to Main Page after log in. Customers can search and browse movies on the Main Page.
+
+* If you separate search and browse pages, you need to have the links to them on the Main Page.
+* Customers need to be logged in to perform search or browse. Optionally, Main Page could be your landing page and have a "Login" link/button to Login Page. 
+* Searching:
+  * Customers can search for movies by single or multiple conditions:
+    * Title
+    * Year (should not support substring search)
+    * Director
+    * Star's name
+* Browsing: Customers can browse movies by either genres or titles
+  * When browsing by movie genres:
+    * Customers should have a list of all hyperlinked genres, sorted alphabetically.
+    * Customers can click on a hyperlinked genre to jump to Movie List Page showing all the movies matching the genre.
+  * When browsing by movie title:
+    * Customers should have a list of sorted single alphanumerical (0,1,2,3..A,B,C...X,Y,Z) characters. Additionally, include a character "*" in this list. 
+    * Customers can click on a hyperlinked character to jump to Movie List Page and show all the movies whose title are starting with that character (for "*", it should match for any movie whose title starts with non-alphanumerical characters).
+    * Letters are case insensitive.
+
+[[https://i.ibb.co/qdvYRy6/design-diagram.jpg]]
 
 ## Demonstration
 * Commit check
