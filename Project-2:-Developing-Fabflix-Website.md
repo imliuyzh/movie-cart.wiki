@@ -1,6 +1,4 @@
 ## Tasks
-[[https://i.ibb.co/qdvYRy6/design-diagram.jpg]]
-
 ### Implement the Login Page
 * The landing page of the Fabflix could either be 
   * Login Page. Any other URLs should be redirected to Login Page if not logged in yet. 
@@ -94,7 +92,6 @@ Customers will be directed to Main Page after log in. Customers can search and b
   * Customers can jump back to Movie List Page from any of the single pages. (same as Project 1)
   * The status of Movie List Page should be maintained, if returned from single pages. For example, if a customer search for "Jacky Chan" and goes to the third page of the search result, and clicks a movie "Police Story" to a Single Movie Page. The customer then clicks a star "Brigitte Lin" to a Single Star Page. The customer should now be able to click a button to go back to Movie List Page at the third page for the search result. The returned Movie List Page should have the same search/browse condition, same sorting, same pagination setup as before. Note: should use session instead of browser history.
 
-
 ### Implement the Shopping Cart
 Customer can purchase movies (multiple copies allowed). You can generate a random price in moviedb for each movie. The to-be-purchased movies can be stored in the shopping cart.
 
@@ -123,6 +120,8 @@ Customer can purchase movies (multiple copies allowed). You can generate a rando
   * For all pages that display movie information (Movie List Page and Single Movie Page), each movie should have an "Add to Shopping Cart" button. Customers can click the button to increase the quantity of this movie in the shopping cart. A message should display to indicate success/failure.
 * Checkout Button
   * All pages except the Login Page should have a "Checkout" button. Customers should be directed to the Shopping Cart Page when clicking "Checkout" button. 
+
+[[https://i.ibb.co/qdvYRy6/design-diagram.jpg]]
 
 ## Demonstration
 * Commit check
