@@ -102,11 +102,11 @@ It may be easy for you to create new AWS instances using an image of an existing
 
 <img src="https://i.ibb.co/8DRJ8C7/CS122-B-Project5-Cluster-Architecture.png">
 
-Notice that in this architecture, each Tomcat can talk to both MySQL instances. Sometimes we may want to set up a cluster of MySQL, and let each Tomcat talk to the cluster through another load balancer. If interested, you can read this​[page](http://mysqlhighavailability.com/setting-up-mysql-router/) on how to set it up.
+Notice that in this architecture, each Tomcat can talk to both MySQL instances. Sometimes we may want to set up a cluster of MySQL, and let each Tomcat talk to the cluster through another load balancer. If interested, you can read this [page](http://mysqlhighavailability.com/setting-up-mysql-router/) on how to set it up.
 
 + Google Cloud Platform (GCP)
   + Install and configure the load balancer on a new Google Cloud instance. Just like the load balancer on AWS, the GCP load balancer needs to redirect all the requests to either one of the master/slave instances hosted on AWS. However, the GCP load balancer needs to use the public IPs of the AWS (master/slave) instances, and make sure to open port 8080 to the GCP load balancer.
-  + You can get $300 free credits for Google Cloud from​free-trial. After that, start a computing engine (using Ubuntu 20.04) by following this​[tutorial](https://www.cloudbooklet.com/how-to-setup-ubuntu-20-04-on-google-cloud-compute-engine/), and repeat the exact same steps as you did for installing the load balancer on AWS.
+  + You can get $300 free credits for Google Cloud from​free-trial. After that, start a computing engine (using Ubuntu 20.04) by following this [tutorial](https://www.cloudbooklet.com/how-to-setup-ubuntu-20-04-on-google-cloud-compute-engine/) and repeat the exact same steps as you did for installing the load balancer on AWS.
 
 #### Steps
 1. (master/slave) Setup Tomcat on each master/slave instance. (You should have done it many times.)
@@ -143,7 +143,7 @@ Notice that in this architecture, each Tomcat can talk to both MySQL instances. 
    ```
    One of them should receive that request. Keep refreshing the page to send multiple requests, and check if the two backends are receiving the requests evenly.
 
-4. Configure the proxy on instance 1 to handle sessions properly. Since the current setting will send requests randomly to the backend, it will not pass cookies properly, causing sessions to fail. We want to make the session persist over several requests of the same client, i.e., to have a sticky session. To do it, read the​[instructions](http://httpd.apache.org/docs/2.2/mod/mod_proxy_balancer.html), especially those under "Examples of a balancer configuration."
+4. Configure the proxy on instance 1 to handle sessions properly. Since the current setting will send requests randomly to the backend, it will not pass cookies properly, causing sessions to fail. We want to make the session persist over several requests of the same client, i.e., to have a sticky session. To do it, read the [instructions](http://httpd.apache.org/docs/2.2/mod/mod_proxy_balancer.html), especially those under "Examples of a balancer configuration."
    
    Here's a sample setting for `/etc/apache2/sites-enabled/000-default.conf`
    ```
@@ -198,11 +198,11 @@ The following figure illustrates the round-trip time of a query from a client to
 
 <img src="https://i.ibb.co/61rZw3S/query-time.png">
 
-1. Read [this](http://jmeter.apache.org/usermanual/get-started.html) to get an overview of JMeter. Read this​[page](http://jmeter.apache.org/usermanual/build-test-plan.html) to get familiar with JMeter basics.
+1. Read [this](http://jmeter.apache.org/usermanual/get-started.html) to get an overview of JMeter. Read this [page](http://jmeter.apache.org/usermanual/build-test-plan.html) to get familiar with JMeter basics.
 2. Download and install JMeter.
 3. Refer to this [link](http://jmeter.apache.org/usermanual/build-web-test-plan.html) to make a test plan for the search feature of Fabflix. Run the JMeter test from the local development against the remote AWS instance. The plan must iteratively generate a proper HTTP or HTTPS search request for every movie title in the provided  query file. 
 
-   Here is a useful​[page](http://ivetetecedor.com/how-to-use-a-csv-file-with-jmeter/) about how to use a CSV file for JMeter. [This](https://www.digitalocean.com/community/tutorials/how-to-use-apache-jmeter-to-perform-load-testing-on-a-web-server)  is another link that can help you perform load testing using JMeter. Check out this post on [JMeter latency vs load time (sample time)](https://stackoverflow.com/questions/18510846/jmeter-latency-vs-load-timesample-time).
+   Here is a useful [page](http://ivetetecedor.com/how-to-use-a-csv-file-with-jmeter/) about how to use a CSV file for JMeter. [This](https://www.digitalocean.com/community/tutorials/how-to-use-apache-jmeter-to-perform-load-testing-on-a-web-server)  is another link that can help you perform load testing using JMeter. Check out this post on [JMeter latency vs load time (sample time)](https://stackoverflow.com/questions/18510846/jmeter-latency-vs-load-timesample-time).
 
 #### Collecting the performance results
 Run the tests for all the following settings to collect performance results. For each case, remember to make the necessary changes to the JMeter test plan and/or the codebase. For each case, report the requested values in the corresponding columns, and write a short analysis for that case in the last column. The image below is an example of what you should report in the second column called "Graph Results Screenshot".  
