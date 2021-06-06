@@ -108,6 +108,62 @@ Notice that in this architecture, each Tomcat can talk to both MySQL instances. 
   + Install and configure the load balancer on a new Google Cloud instance. Just like the load balancer on AWS, the GCP load balancer needs to redirect all the requests to either one of the master/slave instances hosted on AWS. However, the GCP load balancer needs to use the public IPs of the AWS (master/slave) instances, and make sure to open port 8080 to the GCP load balancer.
   + You can get $300 free credits for Google Cloud from​free-trial. After that, start a computing engine (using Ubuntu 20.04) by following this​[tutorial](https://www.cloudbooklet.com/how-to-setup-ubuntu-20-04-on-google-cloud-compute-engine/), and repeat the exact same steps as you did for installing the load balancer on AWS.
 
+#### Steps
+1. (master/slave) Setup Tomcat on each master/slave instance. (You should have done it many times.)
+2. (master/slave) On each master/slave instance, deploy Fabflix. Make the URL work. You may need to modify the username/password and IP address (use the internal AWS instance address). Also, make sure to modify the AWS security group setting for these two instances to allow remote access to their 8080 port.
+3. (instance 1): On the instance that runs the original Fabflix instance, set up Apache and its proxy by
+   + Install Apache2 and related modules
+     ```
+     instance1-shell> sudo apt-get install apache2
+     instance1-shell> sudo a2enmod proxy proxy_balancer proxy_http rewrite headers lbmethod_byrequests
+     instance1-shell> sudo service apache2 restart
+     ```
+     Modify the security group to open port 80 of instance 1 to your IP address. Use your browser to open a URL using the public IP address of instance 1, and you should be able to see an "Apache2 Ubuntu Default Page". It means you have successfully set up the Apache2 on this machine.
+   + Configure the Apache2 webserver to use its `proxy_balancer` module for sharing (i.e., redirecting) requests to the backend instances
+     ```instance1-shell> sudo vim /etc/apache2/sites-enabled/000-default.conf```
+   + Create a load balancer proxy, whose members are the backend instances. In particular, define a proxy on top of the file, before the `<VirtualHost *:80>` tag.
+     ```
+     <Proxy "balancer://TomcatPooling_balancer">
+         BalancerMember "http://master_private_ip:8080/project-url/"
+         BalancerMember "http://slave_private_ip:8080/project-url/"
+     </Proxy>
+     ```
+   + Add two new rules in the body of the VirtualHost tag.
+     ```
+     ProxyPass /project-url balancer://TomcatPooling_balancer
+     ProxyPassReverse /project-url balancer://TomcatPooling_balancer
+     ```
+   + Restart Apache: `instance1-shell> sudo service apache2 restart`
+   + Modify the security group of the two backend instances to allow instance 1 to access their 8080 port.
+   
+   These settings will redirect HTTP requests to `instance1_IP/project-url` to one of the two backend instances. To test it, use a browser to point to `http://instance1_IP/project-url`. Be sure to open port 80 of instance 1 to your IP address. Check the Tomcat access log of the two backend instances. Note the log file path may vary depending on your Tomcat installation.
+   ```
+   instance2-shell> tail -f /home/ubuntu/tomcat/logs/*
+   instance3-shell> tail -f /home/ubuntu/tomcat/logs/*
+   ```
+   One of them should receive that request. Keep refreshing the page to send multiple requests, and check if the two backends are receiving the requests evenly.
+
+4. Configure the proxy on instance 1 to handle sessions properly. Since the current setting will send requests randomly to the backend, it will not pass cookies properly, causing sessions to fail. We want to make the session persist over several requests of the same client, i.e., to have a sticky session. To do it, read the​[instructions](http://httpd.apache.org/docs/2.2/mod/mod_proxy_balancer.html), especially those under "Examples of a balancer configuration."
+   
+   Here's a sample setting for `/etc/apache2/sites-enabled/000-default.conf`
+   ```
+   Header add Set-Cookie "ROUTEID=.%{BALANCER_WORKER_ROUTE}e; path=/" env=BALANCER_ROUTE_CHANGED
+   
+   <Proxy "balancer://Session_balancer">
+       BalancerMember "http://master_private_ip:8080/project-url" route=1
+       BalancerMember "http://slave_private_ip:8080/project-url" route=2
+   ProxySet stickysession=ROUTEID
+   </Proxy> 
+   ```
+5. Add two new rules in the body of the VirtualHost tag.
+   ```
+   ProxyPass /Session balancer://Session_balancer
+   ProxyPassReverse /Session balancer://Session_balancer
+   ```
+6. Restart Apache: `instance1-shell> sudo service apache2 restart`
+
+   Test if it works by pointing to the URL http://instance_1_public_ip/project-url of instance 1. It should access one of the backend instances only.
+
 ### Measuring the performance of Fabflix search feature
 In this part, we will measure the performance of the keyword search feature that you have implemented in past projects. The measurement results described in subtasks 4.1 and 4.2 must be reported for both the single-instance (i.e., the instance that you prepared in earlier projects and Task1) and the scaled version of Fabflix (from Tasks 2&3). You would have to load the original movie-data.sql and the movies from the XML parser before running the test plans.
 
@@ -137,7 +193,7 @@ Obviously, TS > TJ.
 In this part, you will use Apache JMeter to measure the performance of the search feature of the Fabflix website. In particular, you must measure the average query time  of the search feature using a set of queries based on the movie titles in this  file. Assume the page size is 50, and we only want the first page of results.
 
 The following figure illustrates the round-trip time of a query from a client to the server then back to the client. The query execution time (i.e., "Tq") is the total time starting from when a search request is sent from the client (Ts) until the response is completely received by the client (Te). It includes two major parts:
-+ Response time  (Tr): the time it takes until the client hears the first bit of the response;
++ Response time (Tr): the time it takes until the client hears the first bit of the response;
 + Payload time (Tp): the time it takes for the response data to be downloaded by the client completely.
 
 <img src="https://i.ibb.co/61rZw3S/query-time.png">
