@@ -69,7 +69,7 @@ The current moviedb.customers table stores plain text password. We have provided
     password varchar(20) not null
     fullname varchar(100)
     ```
-2. Insert an employee withclassta@email.edu, classta, andTA CS122Bas its email, password, and fullname respectively. Use the same technique in the encrypted password section to encrypt the password here.
+2. Insert an employee with classta@email.edu, classta, and TA CS122B as its email, password, and fullname respectively. Use the same technique in the encrypted password section to encrypt the password here.
 3. Setup an entry point ​https://YOUR_IP:8443/fabflix/_dashboard (note the underscore!) that uses HTTPS. It allows employees to login with a valid email and password to access a dashboard.
 4. Allow a logged-in employee to do the following operations using this dashboard. 
    * Inserting a new star into the database. Star name is required, birth year is optional.
