@@ -1,5 +1,5 @@
 ## Tasks
-### Adding reCAPTHA
+### Adding reCAPTCHA
 Improve the user-authentication process of project 2 by adding a module that verifies real users and blocks bots.
 
 Get a reCAPTCHA from Google. Add public IP of your AWS instance and localhost to the domain. You will get a secret key and a site key. Apply the same logic to your project 2 by making the necessary changes on the login frontend and backend logic. Note that if your AWS instance is restarted, the public IP will change, and you need to add the new IP to Google reCAPTHA console as well.
